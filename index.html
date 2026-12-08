@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Curadoria de Editais | Ciências Sociais & Políticas Públicas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f7f7f5;
+      --card-bg: #ffffff;
+      --primary-green: #1b4d3e;
+      --primary-green-hover: #143a29;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --box-bg: #f4f4f0;
+      --radius: 16px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: #111827;
+      color: #ffffff;
+      padding: 28px 32px;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-area h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .logo-area p {
+      color: #9ca3af;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 12px;
+    }
+
+    .stat-badge {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .stat-badge strong {
+      color: #38bdf8;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .top-sections-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .top-sections-grid { grid-template-columns: 1fr; }
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f3f4f6;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .edital-item {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .edital-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+      border-color: var(--primary-green);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .fonte-subtitle {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary-green);
+    }
+
+    .item-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .item-snippet {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 14px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-detalhes {
+      background: #f3f4f6;
+      color: var(--text-main);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-detalhes:hover { background: #e5e7eb; }
+
+    .all-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+    }
+
+    .filters-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 250px;
+      padding: 12px 18px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .filter-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #374151;
+      cursor: pointer;
+      user-select: none;
+      background: #ffffff;
+      padding: 10px 18px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .filter-toggle:hover {
+      background: #f9fafb;
+      border-color: #cbd5e1;
+    }
+
+    .filter-toggle input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary-green);
+      cursor: pointer;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      line-height: 1.2;
+    }
+
+    .status-aberto {
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-perto-de-vencer {
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .status-encerrado {
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .grid-all {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    /* Modal no Padrão Codex */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 36px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: #f3f4f1;
+      border: none;
+      font-size: 1.3rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover { background: #e5e7eb; color: #111827; }
+
+    .modal-subtitle {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1b4d3e;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .modal-description {
+      font-size: 0.95rem;
+      color: #4b5563;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* Grid de 6 caixas no Padrão Codex */
+    .codex-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 600px) {
+      .codex-grid { grid-template-columns: 1fr; }
+    }
+
+    .codex-box {
+      background: #f4f4f0;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .codex-box label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .codex-box span {
+      font-size: 0.9rem;
+      color: #111827;
+      font-weight: 500;
+      line-height: 1.45;
+      display: block;
+    }
+
+    .btn-oficial-codex {
+      display: inline-block;
+      background: var(--primary-green);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-oficial-codex:hover {
+      background: var(--primary-green-hover);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .coverage-status { margin: 0 0 22px; padding: 14px 18px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; }
+    .coverage-status[data-state="parcial"], .coverage-status[data-state="erro"] { border-color: #fbbf24; background: #fffbeb; color: #78350f; }
+    .coverage-status[data-state="concluida"] { border-color: #86efac; background: #f0fdf4; color: #166534; }
+    .coverage-status strong { display: block; margin-bottom: 4px; }
+    .coverage-status p { margin: 0; font-size: .9rem; line-height: 1.5; }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="logo-area">
+        <h1>🎓 Portal de Curadoria de Editais</h1>
+        <p>Monitoramento e Enquadramento de Oportunidades em Ciências Sociais e Políticas Públicas</p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-badge">Editais Abertos: <strong id="stat-total">0</strong></div>
+        <div class="stat-badge">Lançados Hoje: <strong id="stat-hoje">0</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="coverage-status" class="coverage-status" data-state="sem_execucao" role="status" aria-live="polite">
+      <strong id="coverage-title">A busca monitora fontes cadastradas</strong>
+      <p id="coverage-detail">O painel não representa todos os editais existentes no Brasil ou no mundo.</p>
+    </section>
+    <div class="top-sections-grid">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">🔥 Lançados Hoje</h2>
+          <span id="count-hoje" style="font-size: 0.85rem; color: #059669; font-weight: 600;">0 novos</span>
+        </div>
+        <div class="cards-list" id="list-hoje">
+          <div class="empty-state">Nenhum edital novo hoje no escopo do projeto.</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">⏰ Perto de Vencer</h2>
+          <span id="count-vencer" style="font-size: 0.85rem; color: #d97706; font-weight: 600;">0 urgentes</span>
+        </div>
+        <div class="cards-list" id="list-vencer">
+          <div class="empty-state">Nenhum edital prestes a vencer nos próximos 7 dias.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="all-section">
+      <div class="section-header">
+        <h2 class="section-title" id="section-title">🔍 Oportunidades abertas confirmadas</h2>
+        <span id="section-count" style="font-size: 0.85rem; color: #047857; font-weight: 600;"></span>
+      </div>
+
+      <div class="filters-bar">
+        <input type="text" id="search-input" class="search-input" placeholder="Pesquisar por título, fonte ou palavra-chave...">
+        <label class="filter-toggle" title="Por padrão, editais com prazo vencido saem da página automaticamente. Marque para consultar também editais já encerrados.">
+          <input type="checkbox" id="toggle-encerrados">
+          <span>Mostrar oportunidades encerradas</span>
+        </label>
+      </div>
+
+      <div class="grid-all" id="grid-all"></div>
+    </div>
+  </main>
+
+  <!-- Modal no Padrão Exato Codex -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="fecharModal()">&times;</button>
+      
+      <div class="modal-subtitle" id="m-fonte">FAPESP / CNPQ / CAPES</div>
+      <h2 class="modal-title" id="m-titulo">Título da Oportunidade</h2>
+      <p class="modal-description" id="m-descricao">Descrição informativa do edital...</p>
+
+      <div class="codex-grid">
+        <div class="codex-box">
+          <label>DATA DE PUBLICAÇÃO</label>
+          <span id="m-publicacao">-</span>
+        </div>
+        <div class="codex-box">
+          <label>PRAZO</label>
+          <span id="m-prazo">-</span>
+        </div>
+        <div class="codex-box">
+          <label>ÁREA</label>
+          <span id="m-area">-</span>
+        </div>
+        <div class="codex-box">
+          <label>ELEGIBILIDADE</label>
+          <span id="m-elegibilidade">-</span>
+        </div>
+        <div class="codex-box">
+          <label>APOIO</label>
+          <span id="m-apoio">-</span>
+        </div>
+        <div class="codex-box">
+          <label>ÚLTIMA VERIFICAÇÃO</label>
+          <span id="m-verificacao">-</span>
+        </div>
+      </div>
+
+      <a href="#" target="_blank" class="btn-oficial-codex" id="m-link">Abrir página oficial do edital ↗</a>
+    </div>
+  </div>
+
+  <script src="editais_data.js"></script>
+  <script src="busca_status.js"></script>
+  <script>
+    let todosEditais = [];
+    let editaisData = [];
+
+    async function carregarDados() {
+      let rawData = [];
+      if (window.EDITAIS_DATA && Array.isArray(window.EDITAIS_DATA) && window.EDITAIS_DATA.length > 0) {
+        rawData = window.EDITAIS_DATA;
+      }
+      try {
+        const response = await fetch('editais.json?t=' + new Date().getTime());
+        if (response.ok) {
+          const json = await response.json();
+          if (Array.isArray(json) && json.length > 0) {
+            rawData = json;
+          }
+        }
+      } catch (err) {
+        // Fallback silencioso para window.EDITAIS_DATA quando em file:///
+      }
+      todosEditais = Array.isArray(rawData) ? rawData : [];
+      renderizarTudo();
+    }
+
+    function renderizarStatusBusca() {
+      const status = window.BUSCA_STATUS || {};
+      const box = document.getElementById('coverage-status');
+      const title = document.getElementById('coverage-title');
+      const detail = document.getElementById('coverage-detail');
+      if (!box || !title || !detail) return;
+      const state = String(status.status || 'sem_execucao');
+      box.dataset.state = state;
+      const stamp = status.finalizada_em || status.iniciada_em || '';
+      const sources = `${Number(status.fontes_concluidas || 0)}/${Number(status.fontes_cadastradas || 0)} fontes consultadas`;
+      const pages = `${Number(status.paginas_lidas || 0)} páginas lidas`;
+      const confirmed = Number(status.oportunidades_confirmadas || 0);
+      if (state === 'parcial') {
+        title.textContent = 'Busca parcial — resultados incompletos';
+        detail.textContent = `${sources}; ${pages}; ${Number(status.fontes_com_falha || 0)} falha(s) de fonte e ${Number(status.falhas_ia || 0)} falha(s) de IA. ${confirmed} oportunidade(s) confirmada(s). Zero resultados não significa que não existam editais abertos fora das páginas que foram lidas.`;
+      } else if (state === 'erro') {
+        title.textContent = 'A última busca foi interrompida';
+        detail.textContent = `${status.ultimo_diagnostico || 'Confira o log da planilha.'} Os resultados podem estar incompletos. O sistema cobre apenas as fontes cadastradas, não todos os editais existentes.`;
+      } else if (state === 'concluida') {
+        title.textContent = confirmed ? `Busca concluída — ${confirmed} oportunidade(s) confirmada(s)` : 'Busca concluída nas fontes monitoradas';
+        detail.textContent = `${sources}; ${pages}. ${confirmed ? 'As oportunidades exibidas foram confirmadas nas fontes lidas.' : 'Nenhuma foi confirmada nesta rodada; isso não significa que não existam oportunidades em outras fontes.'} Cobertura limitada às fontes cadastradas. ${stamp ? 'Última execução: ' + stamp : ''}`;
+      } else if (state === 'executando') {
+        title.textContent = 'Busca em andamento';
+        detail.textContent = `${sources}; ${pages}. Os resultados ainda podem mudar.`;
+      } else {
+        title.textContent = 'Cobertura limitada às fontes cadastradas';
+        detail.textContent = 'Este painel não representa todos os editais existentes no Brasil ou no mundo. A lista mostra apenas oportunidades confirmadas nas fontes monitoradas.';
+      }
+    }
+
+    function textoLimpo(value) { return String(value ?? '').trim(); }
+
+    function hojeISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    }
+
+    function emSeteDiasISO() {
+      const end = new Date();
+      end.setHours(12,0,0,0);
+      end.setDate(end.getDate()+7);
+      return `${end.getFullYear()}-${String(end.getMonth()+1).padStart(2,'0')}-${String(end.getDate()).padStart(2,'0')}`;
+    }
+
+    function dataISO(value) {
+      const raw = textoLimpo(value);
+      let match = raw.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
+      if (match) return `${match[1]}-${match[2]}-${match[3]}`;
+      match = raw.match(/\b(\d{1,2})[/.](\d{1,2})[/.](\d{2,4})\b/);
+      if (match) {
+        let ano = match[3];
+        if (ano.length === 2) ano = '20' + ano;
+        return `${ano}-${match[2].padStart(2,'0')}-${match[1].padStart(2,'0')}`;
+      }
+      const normalized = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      match = normalized.match(/\b(\d{1,2})\s*(?:de\s+)?([a-z]{3,})\.?\s*(?:de\s+)?(20\d{2})\b/);
+      if (!match) return '';
+      const monthKey = match[2].slice(0,3);
+      const months = {jan:'01',fev:'02',feb:'02',mar:'03',abr:'04',apr:'04',mai:'05',may:'05',jun:'06',jul:'07',ago:'08',aug:'08',sep:'09',set:'09',oct:'10',out:'10',nov:'11',dec:'12',dez:'12'};
+      const month = months[monthKey];
+      return month ? `${match[3]}-${month}-${match[1].padStart(2,'0')}` : '';
+    }
+
+    function extrairPrazoFinalISO(prazoFinal, prazoDetalhado) {
+      const rf = textoLimpo(prazoFinal);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(rf)) return rf;
+      const texto = `${rf} ${textoLimpo(prazoDetalhado)}`;
+      const datas = [];
+
+      for (const m of texto.matchAll(/\b(20\d{2})-(\d{2})-(\d{2})\b/g)) {
+        datas.push(`${m[1]}-${m[2]}-${m[3]}`);
+      }
+      for (const m of texto.matchAll(/\b(\d{1,2})[/.](\d{1,2})[/.](\d{2,4})\b/g)) {
+        let ano = m[3];
+        if (ano.length === 2) ano = '20' + ano;
+        datas.push(`${ano}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`);
+      }
+      const normalized = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const meses = {
+        jan:'01',fev:'02',feb:'02',mar:'03',abr:'04',apr:'04',
+        mai:'05',may:'05',jun:'06',jul:'07',ago:'08',aug:'08',
+        sep:'09',set:'09',oct:'10',out:'10',nov:'11',dec:'12',dez:'12'
+      };
+      for (const m of normalized.matchAll(/\b(\d{1,2})\s*(?:de\s+)?([a-z]{3,})\.?\s*(?:de\s+)?(20\d{2})\b/g)) {
+        const mk = m[2].slice(0,3);
+        if (meses[mk]) {
+          datas.push(`${m[3]}-${meses[mk]}-${m[1].padStart(2,'0')}`);
+        }
+      }
+      if (!datas.length) return '';
+      datas.sort();
+      return datas[datas.length - 1];
+    }
+
+    function estaVencido(e) {
+      const status = textoLimpo(e.Status).toLowerCase();
+      if (status === 'encerrado') return true;
+      const deadline = extrairPrazoFinalISO(e['Prazo Final'], e['Prazo Detalhado']);
+      const today = hojeISO();
+      if (deadline && deadline < today) return true;
+      return false;
+    }
+
+    function ehLinkValido(e) {
+      const link = String(e['Link Direto'] || '').trim();
+      let u;
+      try { u = new URL(link); } catch { return false; }
+      if (!['https:', 'http:'].includes(u.protocol)) return false;
+      const path = u.pathname.toLowerCase().replace(/\/$/, '').replace(/[-_]/g, ' ');
+      const title = String(e['Título'] || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const last = path.split('/').pop() || '';
+      const generic = /^(chamadas?|chamadas abertas|editais?|bolsas?|oportunidades|opportunities|funding|grants?|fellowships?|resources|news|noticias|resultados|results|convocatorias|category|categoria|acoes e programas|acoes-programas|selecoes e chamadas publicas)$/i;
+      if (generic.test(last) || last.length < 12) return false;
+      if (/\/(news|noticias|resultados|results|archive|category|categoria)\//i.test(path)) return false;
+      if (!/(edital|chamada|call for|grant|fellowship|scholarship|bolsa|convocatoria)/i.test(title + ' ' + last)) return false;
+      return true;
+    }
+
+    function ehOportunidadeAbertaEspecifica(e) {
+      if (!ehLinkValido(e)) return false;
+      if (String(e.Status || '').trim().toLowerCase() === 'encerrado') return false;
+      if (estaVencido(e)) return false;
+      return true;
+    }
+
+    function estadoVazio(message) {
+      const node = document.createElement('div');
+      node.className = 'empty-state';
+      node.textContent = message;
+      return node;
+    }
+
+    function statusExibicao(e) {
+      if (estaVencido(e)) return 'Encerrado';
+      const deadline = extrairPrazoFinalISO(e['Prazo Final'], e['Prazo Detalhado']);
+      const today = hojeISO();
+      if (deadline && deadline <= emSeteDiasISO()) return 'Perto de vencer';
+      return 'Aberto';
+    }
+
+    function renderizarTudo() {
+      const listHoje = document.getElementById('list-hoje');
+      const listVencer = document.getElementById('list-vencer');
+      listHoje.replaceChildren();
+      listVencer.replaceChildren();
+      const today = hojeISO();
+
+      // Considera apenas editais válidos e vigentes (não vencidos) nas estatísticas e painéis principais
+      const abertosVigentes = todosEditais.filter(ehOportunidadeAbertaEspecifica);
+
+      const editaisHoje = abertosVigentes.filter(e => dataISO(e['Data Publicação']) === today);
+      const editaisVencer = abertosVigentes.filter(e => {
+        const deadline = extrairPrazoFinalISO(e['Prazo Final'], e['Prazo Detalhado']);
+        return deadline && deadline >= today && deadline <= emSeteDiasISO();
+      }).sort((a,b) => extrairPrazoFinalISO(a['Prazo Final'], a['Prazo Detalhado']).localeCompare(extrairPrazoFinalISO(b['Prazo Final'], b['Prazo Detalhado'])));
+
+      document.getElementById('stat-total').innerText = abertosVigentes.length;
+      document.getElementById('stat-hoje').innerText = editaisHoje.length;
+      document.getElementById('count-hoje').innerText = `${editaisHoje.length} novo(s)`;
+      document.getElementById('count-vencer').innerText = `${editaisVencer.length} urgente(s)`;
+
+      if (!editaisHoje.length) listHoje.appendChild(estadoVazio('Nenhum edital com data oficial de publicação de hoje.'));
+      else editaisHoje.forEach(e => listHoje.appendChild(criarCardItem(e)));
+
+      if (!editaisVencer.length) listVencer.appendChild(estadoVazio('Nenhuma oportunidade confirmada vence nos próximos 7 dias.'));
+      else editaisVencer.forEach(e => listVencer.appendChild(criarCardItem(e)));
+
+      renderizarGridTodos();
+    }
+
+    function criarCardItem(e) {
+      const div = document.createElement('article');
+      div.className = 'edital-item';
+      div.tabIndex = 0;
+      div.setAttribute('role','button');
+      div.addEventListener('click', () => abrirModal(e));
+      div.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrirModal(e); } });
+      const top = document.createElement('div'); top.className = 'item-top';
+      const source = document.createElement('span'); source.className = 'fonte-subtitle'; source.textContent = textoLimpo(e.Fonte) || 'OPORTUNIDADE';
+      const statusText = statusExibicao(e);
+      const state = document.createElement('span');
+      state.className = 'status-badge status-' + statusText.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+      state.textContent = statusText;
+      top.append(source,state);
+      const title = document.createElement('h3'); title.className = 'item-title'; title.textContent = textoLimpo(e['Título']) || 'Oportunidade sem título';
+      const summary = document.createElement('p'); summary.className = 'item-snippet'; summary.textContent = textoLimpo(e['Descrição Resumo'] || e['Resumo IA']) || 'Resumo ainda não confirmado. Consulte o edital oficial.';
+      const footer = document.createElement('div'); footer.className = 'item-footer';
+      const deadline = document.createElement('span'); deadline.textContent = `📅 ${textoLimpo(e['Prazo Detalhado'] || e['Prazo Final']) || 'Prazo não confirmado'}`;
+      const button = document.createElement('button'); button.className = 'btn-detalhes'; button.type = 'button'; button.textContent = 'Ver mais';
+      footer.append(deadline,button); div.append(top,title,summary,footer); return div;
+    }
+
+    function renderizarGridTodos() {
+      const gridAll = document.getElementById('grid-all');
+      const termo = document.getElementById('search-input').value.toLowerCase().trim();
+      const mostrarEncerrados = document.getElementById('toggle-encerrados')?.checked;
+      const sectionTitle = document.getElementById('section-title');
+      const sectionCount = document.getElementById('section-count');
+
+      gridAll.innerHTML = '';
+
+      // Por padrão, mostra apenas editais abertos e com prazo vigente.
+      // Se a opção "Mostrar oportunidades encerradas" estiver marcada, inclui os já vencidos.
+      const baseLista = mostrarEncerrados
+        ? todosEditais.filter(ehLinkValido)
+        : todosEditais.filter(ehOportunidadeAbertaEspecifica);
+
+      const filtrados = baseLista.filter(e => {
+        return (e['Título'] || '').toLowerCase().includes(termo) ||
+               (e['Fonte'] || '').toLowerCase().includes(termo) ||
+               (e['Área'] || '').toLowerCase().includes(termo) ||
+               (e['Descrição Resumo'] || '').toLowerCase().includes(termo);
+      });
+
+      if (sectionTitle) {
+        sectionTitle.textContent = mostrarEncerrados
+          ? '🔍 Todas as oportunidades (incluindo encerradas)'
+          : '🔍 Oportunidades abertas confirmadas';
+      }
+
+      if (sectionCount) {
+        const totalVencidos = filtrados.filter(estaVencido).length;
+        if (mostrarEncerrados) {
+          sectionCount.textContent = `${filtrados.length} oportunidades (${totalVencidos} encerrada${totalVencidos === 1 ? '' : 's'})`;
+          sectionCount.style.color = '#dc2626';
+        } else {
+          sectionCount.textContent = `${filtrados.length} oportunidade${filtrados.length === 1 ? '' : 's'} ativa${filtrados.length === 1 ? '' : 's'}`;
+          sectionCount.style.color = '#047857';
+        }
+      }
+
+      if (filtrados.length === 0) {
+        gridAll.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;">Nenhuma oportunidade encontrada com os critérios selecionados.</div>';
+      } else {
+        filtrados.forEach(e => gridAll.appendChild(criarCardItem(e)));
+      }
+    }
+
+    function abrirModal(e) {
+      document.getElementById('m-fonte').innerText = e.Fonte || 'OPORTUNIDADE';
+      document.getElementById('m-titulo').innerText = e['Título'];
+      document.getElementById('m-descricao').innerText = e['Descrição Resumo'] || e['Resumo IA'] || 'Financia projetos de pesquisa e extensão.';
+      document.getElementById('m-publicacao').innerText = e['Data Publicação'] || e['Data Lançamento'] || 'Não informado';
+      document.getElementById('m-prazo').innerText = e['Prazo Detalhado'] || e['Prazo Final'] || 'Não informado';
+      document.getElementById('m-area').innerText = e['Área'] || 'Ciências Sociais e Políticas Públicas';
+      document.getElementById('m-elegibilidade').innerText = e.Elegibilidade || 'Consultar edital oficial.';
+      document.getElementById('m-apoio').innerText = e['Apoio / Valor'] || e.Valor || 'Conforme edital oficial';
+      document.getElementById('m-verificacao').innerText = e['Última Verificação'] || 'Não informado';
+      
+      const btnLink = document.getElementById('m-link');
+      btnLink.href = e['Link Direto'] || '#';
+
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function fecharModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    document.getElementById('search-input').addEventListener('input', renderizarGridTodos);
+    document.getElementById('toggle-encerrados')?.addEventListener('change', renderizarGridTodos);
+    window.onload = () => { carregarDados(); renderizarStatusBusca(); };
+  </script>
+</body>
+</html>
